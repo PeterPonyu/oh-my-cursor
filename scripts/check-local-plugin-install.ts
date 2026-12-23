@@ -227,7 +227,7 @@ function main() {
       }
     }
 
-    const checkNoDirs = ['benchmark', 'apps', 'docs', 'scripts'];
+    const checkNoDirs = ['benchmark', 'apps', 'site', 'docs', 'scripts'];
     for (const d of checkNoDirs) {
       if (fs.existsSync(path.join(copyPluginPath, d))) {
         fail(`copy mode should not include ${d} assets`);

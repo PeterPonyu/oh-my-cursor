@@ -42,14 +42,11 @@ The repository currently owns only these checked-in state-like surfaces:
 - bounded documentation, including `docs/orchestration.md`
 - local validators and optional runtime-smoke scripts (including
   `scripts/validate-workflow-state.ts`)
-- `apps/cursor-backbone-site/` and `.github/workflows/deploy-pages.yml` only
-  when they are actually checked in and locally validated
+- the website in `site/` with `scripts/build-site.ts` and
+  `.github/workflows/pages.yml`
 
 Those are the only surfaces this repo should describe as `repo-owned`
 state/proof artifacts today.
-
-If the Pages app/workflow is absent, it remains a planned or missing checked-in
-artifact rather than a current state guarantee.
 
 ## Local scratch-state policy
 
@@ -123,9 +120,7 @@ The safest Cursor-native backbone is one that separates:
 That prevents hidden product-state assumptions from turning into fake
 repository guarantees.
 
-The same rule applies to any future landing site: a repo-owned Pages surface is
-real only when the checked-in app, workflow, and exported-output validation all
-exist together.
+The same rule applies to the website: it describes only what is checked in here.
 
 ## Local validation
 

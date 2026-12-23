@@ -20,7 +20,7 @@ truth:
 | Project agents | `repo-owned` | `checked-in-artifact` | This repo ships `agents/*.md` with validated YAML frontmatter and concise prompts. |
 | Repo-root Cursor plugin manifest + bundled payload references | `repo-owned` | `checked-in-artifact` | This repo promotes `.cursor-plugin/plugin.json` plus referenced rules, skills, agents, and hooks into a checked-in plugin surface. |
 | Local plugin load walkthrough | `repo-owned` docs with user-environment verification | `checked-in-artifact` for the walkthrough, stronger only with runtime evidence | This repo documents how to load the local plugin from `~/.cursor/plugins/local` and reload Cursor without pretending the reload step is repo-owned runtime automation. |
-| Pages landing surface and workflow (when checked in) | `repo-owned` only after app + workflow + exported-output proof land together | `checked-in-artifact` once local validators confirm the checked-in app, workflow, and required landing links | A future `apps/cursor-backbone-site/` surface must prove itself as a checked-in artifact before public copy can describe it as repo-owned. |
+| Website: `site/`, `scripts/build-site.ts`, `.github/workflows/pages.yml` | `repo-owned` | `checked-in-artifact` | The list and the example session on the page are written from the files of this repository; `scripts/build-site.ts --check` says whether they are up to date. |
 | CLI consumption of repo guidance | `host-product-only` consuming repo-owned files | `official-doc` | Cursor CLI is documented to read root `AGENTS.md` / `.cursor/rules`; this repo relies on that documented behavior without inventing extra packaging. |
 | MCP support | `host-product-only` for host loading; `repo-owned` for the checked-in bridge source | `official-doc` for Cursor MCP support plus `checked-in-artifact` for `mcp/cursor-state-bridge/` | Cursor supports MCP as a host capability. This repo has chosen a narrow opt-in state bridge, but still does not claim a default checked-in `.cursor/mcp.json` user config. |
 | Custom modes | `host-product-only` | `official-doc` | Cursor documents custom modes as product settings/configuration; this repo does not claim a checked-in repo file format for them. |
@@ -92,20 +92,25 @@ MCP and resume behavior.
 - keep repo guidance at the root so CLI sessions can pick it up; and
 - avoid claiming more than documented CLI behavior.
 
-## 6. A repo-owned landing site only counts after checked-in proof exists
+## 6. The website is written from this repository
 
-If this repo adds `apps/cursor-backbone-site/`, the site and its GitHub Pages
-workflow only become **repo-owned** after all of the following are true:
+<https://peterponyu.github.io/oh-my-cursor/> is plain HTML, CSS and JavaScript in
+`site/`. It has no build tool and no dependencies.
 
-- the app files are checked in;
-- the deploy workflow is checked in;
-- local validators can inspect the exported HTML; and
-- the landing surface visibly links to `Docs`, `State Contract`, `References`,
-  and `Benchmark Notes` without blurring ownership classes.
+- `node --experimental-strip-types scripts/build-site.ts` fills the marked parts
+  of `site/*.html`: the list of agents, skills, hooks, rules and MCP tools comes
+  from their files, `hooks/hooks.json` and `docs/orchestration.md`.
+- The example session (`scripts/site-session.ts`) runs the hook scripts and the
+  workflow-state library on a small made-up project in a temporary folder and
+  shows what they returned. The build fails when a script no longer behaves as
+  the page says.
+- `--check` compares the checked-in pages with the repository and changes nothing.
+- `.github/workflows/pages.yml` runs the script and publishes `site/` on every
+  push to `main`.
+- `site/` is not part of the installed plugin.
 
-Until that proof exists, public wording should describe the landing surface as a
-planned or in-progress checked-in artifact, not as a shipped repo-owned
-capability.
+Public wording on the page follows the same rule as the documents: it describes
+only what is checked in here.
 
 ## 7. MCP is documented, but remains host-product-only here
 

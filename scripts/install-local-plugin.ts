@@ -109,6 +109,7 @@ function shouldCopy(relPath: string, withMcpOption: boolean): boolean {
     parts.includes('node_modules') ||
     parts.includes('benchmark') ||
     parts.includes('apps') ||
+    parts[0] === 'site' ||
     parts.includes('docs') ||
     parts.includes('scripts') ||
     parts.includes('tests') ||

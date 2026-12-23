@@ -9,6 +9,9 @@ hooks to Cursor workspaces. The plugin orchestrates a documented
 lifecycle — intake, research, plan, execute, verify, review — and keeps
 every claim anchored to a checked-in artifact.
 
+The [website](https://peterponyu.github.io/oh-my-cursor/) follows one request
+through the plugin step by step and lists everything it contains.
+
 ## Quick start
 
 There is one orchestration root: the `phase-controller` state machine, which

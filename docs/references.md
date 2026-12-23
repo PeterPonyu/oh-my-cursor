@@ -34,8 +34,8 @@ When capability claims change in `AGENTS.md`, `README.md`, `docs/**`, or
 
 | Reference | Supports which claim family here | Ownership / proof ceiling used by this repo |
 | --- | --- | --- |
-| [Next.js static exports](https://nextjs.org/docs/app/building-your-application/deploying/static-exports) | `output: 'export'` builds static assets into `out/` for App Router projects. | Supports deployment mechanics for `apps/cursor-backbone-site/`; repo-owned wording still requires checked-in files and exported output validation. |
-| [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) | Official `configure-pages`, `upload-pages-artifact`, and `deploy-pages` workflow path for Pages deployments. | Supports workflow-shape checks for the repo-owned landing site when the workflow and app artifacts are present. |
+| [Next.js static exports](https://nextjs.org/docs/app/building-your-application/deploying/static-exports) | `output: 'export'` builds static assets into `out/` for App Router projects. | Source for the first version of the website, which was a Next.js export. The present one in `site/` needs no framework. |
+| [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) | Official `configure-pages`, `upload-pages-artifact`, and `deploy-pages` workflow path for Pages deployments. | Supports the workflow `.github/workflows/pages.yml`, which publishes `site/`. |
 
 ## Sibling-plugin memory patterns (repo-owned synthesis, 2026-05-20)
 
