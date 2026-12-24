@@ -130,11 +130,11 @@ async function inventory(): Promise<Entry[]> {
 // ---------------------------------------------------------------- the list
 
 const KINDS: Record<Kind, { many: string; what: string }> = {
-  agent: { many: 'Agents', what: 'Roles with their own prompt. On the right: what the role may do with your files.' },
-  skill: { many: 'Skills', what: 'Ways of working that you call by name, for example `@plan`. On the right: the phase they belong to.' },
-  hook: { many: 'Hooks', what: 'Scripts that Cursor runs at an event. They read the state file and never write it.' },
+  agent: { many: 'Agents', what: 'Roles with their own prompt and file permissions.' },
+  skill: { many: 'Skills', what: 'Workflows called by name, for example `@plan`, with their phase.' },
+  hook: { many: 'Hooks', what: 'Scripts that Cursor runs at an event, with read-only access to the state file.' },
   rule: { many: 'Rules', what: 'Text that Cursor adds when matching files are open.' },
-  tool: { many: 'Tools', what: 'Eleven calls of the optional MCP bridge, which writes the state file for the agents.' },
+  tool: { many: 'Tools', what: 'Calls of the optional MCP bridge, which writes the state file.' },
 };
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 
@@ -145,7 +145,7 @@ function listHtml(entries: Entry[], steps: Step[]): string {
     if (kind === 'tool') what = what.replace('Eleven', NUMBERS[own.length] ? NUMBERS[own.length][0].toUpperCase() + NUMBERS[own.length].slice(1) : String(own.length));
     if (kind === 'rule') {
       const others = fs.readdirSync(path.join(ROOT, '.cursor/rules')).filter((name) => name.endsWith('.mdc')).length;
-      what += ` ${NUMBERS[others][0].toUpperCase()}${NUMBERS[others].slice(1)} more, in \`.cursor/rules\`, are for work on this repository itself.`;
+      what += ` ${NUMBERS[others][0].toUpperCase()}${NUMBERS[others].slice(1)} further rules in \`.cursor/rules\` apply to this repository.`;
     }
     const items = own.map((entry) => {
       const at = steps.flatMap((step, i) => (step.who === kind && step.name === entry.name ? [i + 1] : []));
@@ -201,7 +201,7 @@ function pieceHtml(piece: Piece): string {
 }
 
 function stateHtml(now: State | null, before: State | null): string {
-  if (!now) return '<div class="state none"><p class="file">workflow-state.json</p><p>There is no state file yet. It will hold the phase, the role at work, the next action and the acceptance criteria with their evidence.</p></div>';
+  if (!now) return '<div class="state none"><p class="file">workflow-state.json</p><p>Not yet created. The state file contains the phase, the current role, the next action and the acceptance criteria with evidence.</p></div>';
   const fields = ['phase', 'status', 'current_role', 'next_action'] as const;
   const rows = fields.map((field) =>
     `<div${before && before[field] === now[field] ? '' : ' class="new"'}><dt>${field}</dt><dd><span>${typed(now[field])}</span></dd></div>`).join('');
@@ -255,7 +255,7 @@ async function main(): Promise<void> {
   const count = (kind: Kind) => String(entries.filter((entry) => entry.kind === kind).length);
   const version = JSON.parse(read('.cursor-plugin/plugin.json')).version as string;
   const title = 'oh-my-cursor: agents, skills and hooks for the Cursor editor';
-  const about = `A plugin for the Cursor editor: ${count('agent')} agents, ${count('skill')} skills and ${count('hook')} hooks that take a request from plan to review. With an example session, step by step.`;
+  const about = `Plugin for the Cursor editor with ${count('agent')} agents, ${count('skill')} skills and ${count('hook')} hooks for planning, implementation, verification and review.`;
   const picture = `${ADDRESS}assets/oh-my-cursor-social-preview.jpg`;
 
   const parts: Record<string, string> = {
@@ -271,7 +271,7 @@ async function main(): Promise<void> {
       `<meta property="og:image" content="${picture}">`,
       '<meta property="og:image:width" content="1200">',
       '<meta property="og:image:height" content="630">',
-      '<meta property="og:image:alt" content="oh-my-cursor: a working routine for the Cursor editor">',
+      '<meta property="og:image:alt" content="oh-my-cursor: plugin for the Cursor editor">',
       '<meta name="twitter:card" content="summary_large_image">',
     ].join('\n'),
     agents: count('agent'),

@@ -1,13 +1,13 @@
-<!-- source-sha256: README.md b33c171c66b2d22d42b626d529d754413bf95dd5865ed6631361fe4b9bb262e9 -->
+<!-- source-sha256: README.md 89f3b74e2e927044cd35f4b1b41d2ff6ec3dc3aeb5c629c2a3aee52062e6ecaa -->
 # oh-my-cursor
 
 <div align="center">
   <img src="../../assets/oh-my-cursor-character.jpg" alt="oh-my-cursor character" width="600" />
 </div>
 
-一个 Cursor 原生的工作流主干骨架，为 Cursor 工作区提供规则（rules）、技能（skills）、智能体（agents）和生命周期钩子（hooks）。该插件编排了明确的生命周期—— intake (摄入)、research (调研)、plan (规划)、execute (执行)、verify (验证)、review (审查) —— 并将每一个功能声明都锚定到检入（checked-in）的产物中。
+Cursor 编辑器插件，提供规则（rules）、技能（skills）、智能体（agents）和钩子（hooks），对应的工作流程为：intake（摄入）、research（调研）、plan（规划）、execute（执行）、verify（验证）、review（审查）。
 
-[网站](https://peterponyu.github.io/oh-my-cursor/)逐步展示一个请求在插件中的处理过程，并列出插件的全部内容。
+网站提供示例会话和内容列表：<https://peterponyu.github.io/oh-my-cursor/>
 
 ## 快速入门
 

@@ -4,13 +4,11 @@
   <img src="./assets/oh-my-cursor-character.jpg" alt="oh-my-cursor character" width="600" />
 </div>
 
-A Cursor-native workflow backbone that ships rules, skills, agents, and
-hooks to Cursor workspaces. The plugin orchestrates a documented
-lifecycle — intake, research, plan, execute, verify, review — and keeps
-every claim anchored to a checked-in artifact.
+A plugin for the Cursor editor with rules, skills, agents, and hooks for a
+documented workflow: intake, research, plan, execute, verify, review.
 
-The [website](https://peterponyu.github.io/oh-my-cursor/) follows one request
-through the plugin step by step and lists everything it contains.
+Website with an example session and the list of contents:
+<https://peterponyu.github.io/oh-my-cursor/>
 
 ## Quick start
 
